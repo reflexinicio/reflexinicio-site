@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflexinicio</title>
+<meta name="description" content="REFLEXINICIO Unipessoal, Lda. Empresa sediada em Bragança, Portugal: serviços informáticos, desenvolvimento de software e IA, imobiliário e consultoria de negócios, em Portugal e em França.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE corporate, calm and exact, a small firm with a clear address
+   IDEA the company's letterhead: black wordmark, one red full stop, white paper
+   PICTURE Bragança at dusk drawn in flat planes, the castle keep on the hill, the logo's red dot as the sun
+   COLOUR white paper, near black ink, logo red #e0533e as the only accent, granite grey planes
+   TYPE Inter Tight 700 for display, Inter for text
+   LAYOUT laptop: title band over a full width scene; areas in a 2x2 grid; form in one column beside the address. phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1011);--ink:light-dark(#121212,#f1f0ee);--mute:light-dark(#5b5d60,#a7a9ad);--line:light-dark(#e3e3e1,#2a2c2f);--panel:light-dark(#f5f4f2,#17191b);--red:#e60012;--redink:light-dark(#c2402c,#f07a66);--hill1:light-dark(#d9d7d3,#2a2d31);--hill2:light-dark(#b9b6b0,#212428);--hill3:light-dark(#8e8a84,#1a1c1f);--stone:light-dark(#3a3936,#cfccc6);--stone2:light-dark(#57554f,#a9a59e);--sky1:light-dark(#fbf3ee,#1b1c22);--roof:light-dark(#7d5446,#6e4c40);--sky2:light-dark(#ffffff,#0f1011)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);font-weight:700;text-wrap:balance}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px)}
+.logo{height:26px;width:auto;display:block}
+
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:8px;color:var(--mute)}
+nav a:hover{color:var(--ink);background:var(--panel)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-left:6px}
+.lang button{font:600 13px/1 Inter,sans-serif;border:0;background:none;color:var(--mute);padding:9px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible,.btn:focus-visible,nav a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.hero{padding-bottom:0}
+.lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.lead p{font-size:17px;color:var(--mute);max-width:52ch}
+.dot{color:var(--red)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:15px}
+.facts b{display:block;font-family:"Inter Tight",sans-serif;font-size:22px;letter-spacing:-.01em}
+.facts span{color:var(--mute)}
+.scene{position:relative;height:clamp(240px,34vw,420px);margin-top:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sun{transform-origin:center;animation:rise 1.6s ease-out both}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.sun{animation:none}html{scroll-behavior:auto}}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,5vw,80px)}
+.intro .txt{display:grid;gap:14px;font-size:17px;max-width:68ch}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+.area{background:var(--bg);padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start}
+.area svg{width:56px;height:56px}
+.area p{color:var(--mute);margin-top:8px}
+.area .cae{font-size:13px;color:var(--mute);margin-top:12px}
+.panel{background:var(--panel)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:start}
+.addr{display:grid;gap:22px;font-size:16px}
+.addr .k{font-size:13px;color:var(--mute);margin-bottom:2px}
+form{display:grid;gap:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,32px)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,textarea{font:16px/1.4 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:10px;padding:12px 14px;min-height:46px;width:100%}
+textarea{min-height:140px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.consent input{width:20px;min-height:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--red)}
+.btn{justify-self:start;font:600 16px/1 Inter,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:15px 22px;min-height:48px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.btn:hover{background:var(--red);color:#fff}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn i{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block}
+.btn:hover i{background:#fff}
+.msg{font-size:15px;min-height:1.5em}
+.msg.ok{color:light-dark(#1f7a45,#6fd39b)}
+.msg.err{color:var(--redink)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+.foot b{color:var(--ink);font-weight:600}
+@media(max-width:860px){.lead,.intro,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.areas{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}nav .lnk{display:none}.area{grid-template-columns:44px minmax(0,1fr)}.area svg{width:44px;height:44px}.logo{height:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar wrap">
+    <a href="#top" aria-label="Reflexinicio"><img class="logo" src="data:image/png;base64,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" alt="Reflexinicio" width="179" height="26"></a>
+    <nav>
+      <a class="lnk" href="#empresa" data-pt="Empresa" data-en="Company">Empresa</a>
+      <a class="lnk" href="#areas" data-pt="Áreas" data-en="Services">Áreas</a>
+      <a class="lnk" href="#contacto" data-pt="Contacto" data-en="Contact">Contacto</a>
+      <span class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" id="b-pt" data-l="pt" aria-pressed="true">PT</button>
+        <button type="button" id="b-en" data-l="en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="lead">
+      <h1><span data-pt="Serviços informáticos, software e imobiliário, a partir de Bragança" data-en="IT services, software and real estate, from Bragança">Serviços informáticos, software e imobiliário, a partir de Bragança</span><span class="dot">.</span></h1>
+      <div>
+        <p data-pt="A REFLEXINICIO é uma sociedade portuguesa que presta serviços a empresas e particulares em Portugal e em França, com destaque para os serviços informáticos, o desenvolvimento de software e IA, o imobiliário e a consultoria de negócios." data-en="REFLEXINICIO is a Portuguese company providing services to businesses and individuals in Portugal and France, with a focus on IT services, software and AI development, real estate and business consulting.">A REFLEXINICIO é uma sociedade portuguesa que presta serviços a empresas e particulares em Portugal e em França, com destaque para os serviços informáticos, o desenvolvimento de software e IA, o imobiliário e a consultoria de negócios.</p>
+        <div class="facts">
+          <div><b>2008</b><span data-pt="ano de constituição" data-en="year of incorporation">ano de constituição</span></div>
+          <div><b>Bragança</b><span data-pt="sede, Portugal" data-en="head office, Portugal">sede, Portugal</span></div>
+          <div><b>4+</b><span data-pt="áreas de atividade" data-en="areas of activity">áreas de atividade</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg id="scene" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice"></svg>
+  </div>
+</section>
+
+<section class="band" id="empresa">
+  <div class="wrap intro">
+    <h2><span data-pt="A empresa" data-en="The company">A empresa</span><span class="dot">.</span></h2>
+    <div class="txt">
+      <p data-pt="Constituída em dezembro de 2008, a REFLEXINICIO Unipessoal, Lda tem sede em Bragança, no nordeste de Portugal." data-en="Incorporated in December 2008, REFLEXINICIO Unipessoal, Lda is headquartered in Bragança, in north eastern Portugal.">Constituída em dezembro de 2008, a REFLEXINICIO Unipessoal, Lda tem sede em Bragança, no nordeste de Portugal.</p>
+      <p data-pt="A nossa atividade centra-se em quatro áreas principais: serviços informáticos, desenvolvimento de software e IA, imobiliário e consultoria de negócios, em Portugal e em França." data-en="Our activity focuses on four main areas: IT services, software and AI development, real estate and business consulting, in Portugal and France.">A nossa atividade centra-se em quatro áreas principais: serviços informáticos, desenvolvimento de software e IA, imobiliário e consultoria de negócios, em Portugal e em França.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="areas">
+  <div class="wrap">
+    <h2><span data-pt="Principais áreas de atividade" data-en="Main areas of activity">Principais áreas de atividade</span><span class="dot">.</span></h2>
+    <div class="areas" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="contacto">
+  <div class="wrap contact">
+    <div class="addr">
+      <h2><span data-pt="Contacto" data-en="Contact">Contacto</span><span class="dot">.</span></h2>
+      <p style="color:var(--mute)" data-pt="Envie-nos a sua mensagem através do formulário. Responderemos por email." data-en="Send us your message using the form. We will reply by email.">Envie-nos a sua mensagem através do formulário. Responderemos por email.</p>
+      <div><div class="k" data-pt="Sede" data-en="Head office">Sede</div>Avenida Abade de Baçal 556<br>5300-068 Bragança, Portugal</div>
+      <div><div class="k" data-pt="Denominação" data-en="Registered name">Denominação</div>REFLEXINICIO Unipessoal, Lda<br>NIPC 508 706 432</div>
+    </div>
+    <form id="f" novalidate>
+      <div class="row">
+        <label for="f-name"><span data-pt="Nome" data-en="Name">Nome</span><input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-email"><span data-pt="Email" data-en="Email">Email</span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="row">
+        <label for="f-company"><span data-pt="Empresa (opcional)" data-en="Company (optional)">Empresa (opcional)</span><input id="f-company" name="company" autocomplete="organization"></label>
+        <label for="f-subject"><span data-pt="Assunto" data-en="Subject">Assunto</span><input id="f-subject" name="subject" required></label>
+      </div>
+      <label for="f-msg"><span data-pt="Mensagem" data-en="Message">Mensagem</span><textarea id="f-msg" name="message" required></textarea></label>
+      <input class="hp" type="text" name="_honey" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent" for="f-ok"><input id="f-ok" type="checkbox" required><span data-pt="Aceito que os dados enviados sejam usados apenas para responder a este pedido." data-en="I agree that the data sent will be used only to reply to this request.">Aceito que os dados enviados sejam usados apenas para responder a este pedido.</span></label>
+      <button class="btn" id="f-send" type="submit"><i></i><span data-pt="Enviar mensagem" data-en="Send message">Enviar mensagem</span></button>
+      <p class="msg" id="f-msg-out" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap foot">
+    <div><b>REFLEXINICIO Unipessoal, Lda</b> · NIPC 508 706 432</div>
+    <div>Avenida Abade de Baçal 556, 5300-068 Bragança, Portugal</div>
+    <div>© <span id="yr">2026</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/reflexinicio@proton.me";
+
+const AREAS = [
+  {k:"it", pt:["Serviços informáticos","Instalação e configuração de redes informáticas (cablagem, routers, Wi-Fi e switches), configuração de computadores e periféricos, resolução de avarias e apoio técnico, no local do cliente, para empresas e particulares em Portugal e em França."], en:["IT services","Installation and configuration of computer networks (cabling, routers, Wi-Fi and switches), setup of computers and peripherals, troubleshooting and technical support, on site, for businesses and individuals in Portugal and France."], cae:""},
+  {k:"soft", pt:["Desenvolvimento de software e IA","Conceção e programação de aplicações, ferramentas de automação e soluções com inteligência artificial à medida, desde a especificação até à entrega."], en:["Software and AI development","Design and programming of custom applications, automation tools and artificial intelligence solutions, from specification to delivery."], cae:"CAE 62100"},
+  {k:"real", pt:["Imobiliário","Promoção de projetos imobiliários, desde a análise de oportunidades até ao licenciamento, à construção e à comercialização. Arrendamento de imóveis próprios, residenciais e comerciais. Apoio a investidores nacionais e estrangeiros na análise e na estruturação de projetos imobiliários em Portugal e no estrangeiro."], en:["Real estate","Real estate development, from assessing opportunities through to licensing, construction and sale. Letting of own residential and commercial properties. Support for domestic and international investors in assessing and structuring real estate projects in Portugal and abroad."], cae:"CAE 68120 · 68200"},
+  {k:"biz", pt:["Consultoria de negócios","Apoio a empresas e investidores na análise de oportunidades de negócio, na verificação de documentação e contrapartes e na preparação de operações, em Portugal e no estrangeiro."], en:["Business consulting","Support for companies and investors in assessing business opportunities, reviewing documentation and counterparties, and preparing transactions, in Portugal and abroad."], cae:""}
+];
+
+const ICONS = {
+  it:'<svg viewBox="0 0 56 56" fill="none"><rect x="20" y="5" width="16" height="12" rx="2" stroke="var(--ink)" stroke-width="3"/><rect x="4" y="39" width="16" height="12" rx="2" stroke="var(--ink)" stroke-width="3"/><rect x="36" y="39" width="16" height="12" rx="2" stroke="var(--ink)" stroke-width="3"/><path d="M28 17v11M12 39v-6h32v6M28 28v5" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><circle cx="28" cy="30" r="4" fill="var(--red)"/></svg>',
+  tech_unused:'<svg viewBox="0 0 56 56" fill="none"><circle cx="24" cy="24" r="15" stroke="var(--ink)" stroke-width="3"/><path d="M35 35l12 12" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="5" fill="var(--red)"/></svg>',
+  soft:'<svg viewBox="0 0 56 56" fill="none"><rect x="5" y="9" width="46" height="34" rx="4" stroke="var(--ink)" stroke-width="3"/><path d="M19 21l-6 5 6 5M37 21l6 5-6 5" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="31" r="3.5" fill="var(--red)"/><path d="M18 49h20" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>',
+  real:'<svg viewBox="0 0 56 56" fill="none"><path d="M8 26L28 9l20 17" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 23v24h30V23" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><rect x="24" y="34" width="8" height="13" fill="var(--ink)"/><circle cx="28" cy="25" r="3.5" fill="var(--red)"/></svg>',
+  biz:'<svg viewBox="0 0 56 56" fill="none"><rect x="6" y="17" width="44" height="30" rx="4" stroke="var(--ink)" stroke-width="3"/><path d="M20 17v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5M6 29h44" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><circle cx="28" cy="29" r="4" fill="var(--red)"/></svg>'
+};
+
+const grid = document.getElementById("grid");
+const T = {
+  pt:{need:"Preencha os campos obrigatórios e aceite a utilização dos dados.", bad:"Indique um endereço de email válido.", sending:"A enviar…", ok:"Mensagem enviada. Obrigado, responderemos em breve.", fail:"Não foi possível enviar a mensagem neste momento. Tente novamente mais tarde.", title:"Reflexinicio"},
+  en:{need:"Please fill in the required fields and accept the data use.", bad:"Please enter a valid email address.", sending:"Sending…", ok:"Message sent. Thank you, we will reply shortly.", fail:"The message could not be sent right now. Please try again later.", title:"Reflexinicio"}
+};
+let lang = "pt";
+
+function renderAreas(){
+  grid.innerHTML = AREAS.map(a => {
+    const [t,d] = a[lang];
+    return '<article class="area">'+ICONS[a.k]+'<div><h3>'+t+'</h3><p>'+d+'</p>'+(a.cae?'<div class="cae">'+a.cae+'</div>':'')+'</div></article>';
+  }).join("");
+}
+
+function setLang(l){
+  lang = l === "en" ? "en" : "pt";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-pt]").forEach(el => { el.textContent = el.dataset[lang]; });
+  document.getElementById("b-pt").setAttribute("aria-pressed", lang === "pt");
+  document.getElementById("b-en").setAttribute("aria-pressed", lang === "en");
+  renderAreas();
+  const out = document.getElementById("f-msg-out"); out.textContent = ""; out.className = "msg";
+  try { localStorage.setItem("rfx-lang", lang); } catch(e) {}
+}
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+
+let start = "pt";
+try { start = localStorage.getItem("rfx-lang") || ((navigator.language||"").toLowerCase().startsWith("pt") ? "pt" : "en"); } catch(e) { start = (navigator.language||"").toLowerCase().startsWith("pt") ? "pt" : "en"; }
+setLang(start);
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* scene: Bragança hills, castle keep, red sun */
+const sv = document.getElementById("scene");
+function hill(y0, amp, seed, fill){
+  let s = seed, pts = [];
+  for(let x=0; x<=1600; x+=80){ s = s*16807 % 2147483647; pts.push([x, y0 - amp*(0.4 + (s%1000)/1000*0.6) * Math.sin(x/1600*Math.PI*1.3 + seed%3)]); }
+  let d = "M0 420 L0 "+pts[0][1].toFixed(1);
+  for(let i=1;i<pts.length;i++){ const [x,y]=pts[i], [px,py]=pts[i-1]; d += " Q"+(px+40)+" "+py.toFixed(1)+" "+x+" "+y.toFixed(1); }
+  return '<path d="'+d+' L1600 420Z" fill="'+fill+'"/>';
+}
+let keep = '';
+const kx = 860, ky = 210;
+keep += '<rect x="'+(kx-150)+'" y="'+(ky+70)+'" width="330" height="70" fill="var(--stone2)"/>';
+for(let i=0;i<11;i++) keep += '<rect x="'+(kx-150+i*30)+'" y="'+(ky+58)+'" width="18" height="14" fill="var(--stone2)"/>';
+keep += '<rect x="'+(kx-130)+'" y="'+(ky+40)+'" width="34" height="100" fill="var(--stone)"/><rect x="'+(kx+140)+'" y="'+(ky+46)+'" width="30" height="94" fill="var(--stone)"/>';
+keep += '<rect x="'+(kx-40)+'" y="'+(ky-70)+'" width="110" height="210" fill="var(--stone)"/>';
+keep += '<rect x="'+(kx+30)+'" y="'+(ky-70)+'" width="40" height="210" fill="var(--stone2)" opacity=".55"/>';
+for(let i=0;i<5;i++) keep += '<rect x="'+(kx-40+i*24)+'" y="'+(ky-86)+'" width="14" height="18" fill="var(--stone)"/>';
+keep += '<rect x="'+(kx-58)+'" y="'+(ky-58)+'" width="20" height="24" fill="var(--stone)"/><rect x="'+(kx+68)+'" y="'+(ky-58)+'" width="20" height="24" fill="var(--stone)"/>';
+keep += '<rect x="'+(kx-6)+'" y="'+(ky-20)+'" width="10" height="22" rx="5" fill="var(--sky1)"/><rect x="'+(kx+22)+'" y="'+(ky+30)+'" width="10" height="22" rx="5" fill="var(--sky1)"/>';
+let houses = '', s = 7;
+for(let i=0;i<26;i++){ s = s*16807 % 2147483647; const x = 120 + i*56 + (s%20), w = 34 + s%18, h = 22 + s%20, y = 372 - h + (s%10);
+  houses += '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(h+60)+'" fill="var(--hill3)"/><path d="M'+(x-3)+' '+y+' L'+(x+w/2)+' '+(y-12)+' L'+(x+w+3)+' '+y+'Z" fill="var(--hill3)"/>'; }
+sv.innerHTML =
+  '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky1)"/></linearGradient></defs>'+
+  '<rect width="1600" height="420" fill="url(#sky)"/>'+
+  '<circle class="sun" cx="1050" cy="130" r="58" fill="var(--red)"/>'+
+  hill(250, 70, 11, "var(--hill1)") + keep + hill(330, 50, 29, "var(--hill2)") + houses + hill(398, 22, 53, "var(--hill3)");
+
+/* form */
+const f = document.getElementById("f"), out = document.getElementById("f-msg-out"), send = document.getElementById("f-send");
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  out.className = "msg";
+  const v = id => document.getElementById(id).value.trim();
+  if(document.getElementById("f-hp").value) return;
+  if(!v("f-name") || !v("f-email") || !v("f-subject") || !v("f-msg") || !document.getElementById("f-ok").checked){ out.textContent = T[lang].need; out.classList.add("err"); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("f-email"))){ out.textContent = T[lang].bad; out.classList.add("err"); return; }
+  send.disabled = true; out.textContent = T[lang].sending;
+  try {
+    const r = await fetch(FORM_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body: JSON.stringify({name:v("f-name"), email:v("f-email"), company:v("f-company"), _subject:"Reflexinicio: "+v("f-subject"), message:v("f-msg"), _template:"table", _captcha:"false", language:lang})});
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok || j.success === "false" || j.success === false) throw new Error("send");
+    out.textContent = T[lang].ok; out.classList.add("ok"); f.reset();
+  } catch(err){ out.textContent = T[lang].fail; out.classList.add("err"); }
+  finally { send.disabled = false; }
+});
+}
+</script>
+</body>
+</html>
