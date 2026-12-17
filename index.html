@@ -178,7 +178,8 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 
 <script>
 {
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/reflexinicio@proton.me";
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+const ACCESS_KEY = "c634961d-de9f-4b7d-b883-085c1649ce3c";
 
 const AREAS = [
   {k:"it", pt:["Serviços informáticos","Instalação e configuração de redes informáticas (cablagem, routers, Wi-Fi e switches), configuração de computadores e periféricos, resolução de avarias e apoio técnico, no local do cliente, para empresas e particulares em Portugal e em França."], en:["IT services","Installation and configuration of computer networks (cabling, routers, Wi-Fi and switches), setup of computers and peripherals, troubleshooting and technical support, on site, for businesses and individuals in Portugal and France."], cae:""},
@@ -266,10 +267,12 @@ f.addEventListener("submit", async e => {
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("f-email"))){ out.textContent = T[lang].bad; out.classList.add("err"); return; }
   send.disabled = true; out.textContent = T[lang].sending;
   try {
-    const r = await fetch(FORM_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body: JSON.stringify({name:v("f-name"), email:v("f-email"), company:v("f-company"), _subject:"Reflexinicio: "+v("f-subject"), message:v("f-msg"), _template:"table", _captcha:"false", language:lang})});
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
+    const r = await fetch(FORM_ENDPOINT, {method:"POST", signal:ctl.signal, headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body: JSON.stringify({access_key:ACCESS_KEY, name:v("f-name"), email:v("f-email"), company:v("f-company"), subject:"Reflexinicio: "+v("f-subject"), message:v("f-msg"), from_name:"Site Reflexinicio", language:lang, botcheck:""})});
+    clearTimeout(tm);
     const j = await r.json().catch(() => ({}));
-    if(!r.ok || j.success === "false" || j.success === false) throw new Error("send");
+    if(!r.ok || j.success !== true) throw new Error("send");
     out.textContent = T[lang].ok; out.classList.add("ok"); f.reset();
   } catch(err){ out.textContent = T[lang].fail; out.classList.add("err"); }
   finally { send.disabled = false; }
